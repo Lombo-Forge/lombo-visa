@@ -28,7 +28,7 @@ refuses nothing until you set **both** `LOMBO_VISA_DRY_RUN=false` and `LOMBO_VIS
 only logs what it would have refused. **Keep your reverse proxy's rate limits and Jellyfin's own lockout switched on in either
 mode:** neither stops password guessing. Security notes for the gateway and the audit log: [docs/security.md](docs/security.md).
 
-> **Status: early.** The gateway, travel windows and API have run against a throwaway Jellyfin 12.4 and Caddy ([test/real-jellyfin](test/real-jellyfin/)), not yet on a live server, with phone or TV apps, or with nginx, and there has been **no independent security review**. [docs/security-review.md](docs/security-review.md) is the author's own threat model and a checklist to tick before trusting it. Until then keep it in dry-run mode.
+> **Status: early.** The gateway runs on one live server (Jellyfin 12.4 behind Caddy) and has been tried from another country. It has not been tried with nginx or confirmed with phone or TV apps, and there has been **no independent security review**. [docs/security-review.md](docs/security-review.md) is the author's own threat model and a checklist to tick before trusting it. Until then keep it in dry-run mode.
 
 ```text
 $ lombo-visa plan
@@ -143,13 +143,13 @@ Set `LOMBO_VISA_AUDIT_FILE=/data/audit.jsonl` and every decision of both modes a
 
 ## What is not verified
 
-Everything here was tested only against fakes on this machine. Nothing below has been checked against a real server or client:
+The gateway has run on one live server; much of the rest was tested only against fakes. Not confirmed there:
 
-- LomboVisa has not been run against a real Jellyfin (any version), session mode or gateway mode.
-- Gateway mode has not been run behind a real Caddy or nginx; the example files are untested. What Jellyfin's real Quick Connect answer and `/Sessions/Logout` do is assumed from the API, not seen.
+- Session mode refusing or signing out a real sign-in from abroad, and any Jellyfin version other than 12.4.
+- Gateway mode behind nginx, and the example files as shipped. Quick Connect and `/Sessions/Logout` have run only against a throwaway Jellyfin ([test/real-jellyfin](test/real-jellyfin/)).
 - The self-service travel API has been called only by the tests (a real socket on this machine, a fake Jellyfin). No real page service, such as the Shelf plugin, has called it, and Jellyfin's real answer for the user list is assumed from its API.
 - Which sign-in paths every Jellyfin client and version uses is not confirmed; the three above are the ones the author knows.
-- No independent security review, no load test, no check of the real DB-IP download. See [docs/security.md](docs/security.md) and [docs/security-review.md](docs/security-review.md).
+- No independent security review and no load test. See [docs/security.md](docs/security.md) and [docs/security-review.md](docs/security-review.md).
 
 ## Travel windows
 
@@ -163,7 +163,7 @@ Windows are per Jellyfin account (a renamed account keeps its window), start now
 
 ## FAQ
 
-**Is it safe to try?** Dry run is the default and sends and ends nothing (it does write its state file; `plan` writes nothing). Even so, read the [security review](docs/security-review.md) first; the tool has never met a real server.
+**Is it safe to try?** Dry run is the default and sends and ends nothing (it does write its state file; `plan` writes nothing). Even so, read the [security review](docs/security-review.md) first; it has had little real-world use.
 
 **Why a country database file, and where does it come from?** The free "IP to Country Lite" database from DB-IP is downloaded when you run `lombo-visa geoip update`. It is not part of this repository.
 
