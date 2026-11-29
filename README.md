@@ -128,7 +128,7 @@ Limits: 64 KiB request bodies, 64 headers, short timeouts, 64 connections at onc
 
 ## Self-service travel
 
-Optional, and **off by default**. Normally an admin runs `lombo-visa travel add`. With `lombo-visa api` a person can open their own window from a page, with limits. Visa has no page of its own: a page service calls it, for example the [Shelf](https://github.com/Lombo-Forge) plugin for Jellyfin (Shelf's side is documented in Shelf).
+Optional, and **off by default**. Normally an admin runs `lombo-visa travel add`. With `lombo-visa api` a person can open their own window from a page, with limits. Visa has no page of its own: a page service calls it, for example the [Shelf](https://github.com/Lombo-Forge/jellyfin-plugin-lomboshelf) plugin for Jellyfin (Shelf's side is documented in Shelf).
 
 1. Set `LOMBO_VISA_API_TOKEN` to a long random value (`openssl rand -hex 32`) and give the same value to the calling service. Run `lombo-visa api` beside Jellyfin; it listens on `127.0.0.1:8097` unless `LOMBO_VISA_API_BIND` says otherwise, and only that service should be able to reach it.
 2. The service sends `Authorization: Bearer <token>` and, **from the user it has verified, never from the browser**, `GET /v1/travel/{user_id}` (is a window open, when may a new one be made) or `POST /v1/travel` with `{"user_id": "...", "days": 7}`.

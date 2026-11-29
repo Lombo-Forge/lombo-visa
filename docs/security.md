@@ -1,9 +1,8 @@
 # Security notes: the gateway, the travel API and the audit log
 
 Short notes on the parts that listen on a port or write a file. The wider threat model of the session mode is in
-[security-review.md](security-review.md). **None of this has been run against a real Jellyfin or a real reverse proxy,
-and none of it has had an independent review.** Every statement below is about what the code does, checked only
-against a fake server in the tests.
+[security-review.md](security-review.md). **The gateway has run on one live server; much of the rest has run only in tests or a throwaway Jellyfin, and none of it has had an
+independent review.** The statements below are about what the code does; [What is not verified](#what-is-not-verified) says what is unconfirmed.
 
 ## Contents
 
@@ -130,10 +129,9 @@ times, `"self": true`), like `travel add`; the audit log, if on, gets the user's
 
 ## What is not verified
 
-- No real Jellyfin: whether the three sign-in paths are all of them for every client and version, what a Quick Connect
-  answer and `/Sessions/Logout` do in practice, and that the same Jellyfin treats headers and paths the way the
-  gateway assumes.
-- No real reverse proxy: the Caddy and nginx examples have not been run.
+- Whether the three sign-in paths are all of them for every client and version. Quick Connect and `/Sessions/Logout` have run
+  only against a throwaway Jellyfin.
+- nginx, and the example files as shipped.
 - The travel API has been called only by the tests (real socket, fake Jellyfin). No real page service (such as the Shelf plugin) has
   called it, and what a real Jellyfin returns for `GET /Users` is assumed from its API.
 - No load test and no independent review.
