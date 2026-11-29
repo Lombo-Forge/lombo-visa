@@ -82,7 +82,7 @@ More in [docs/integrate.md](docs/integrate.md) (building it into your own dashbo
 2. Copy `.env.example` to `.env`; fill in the URL, the key and `LOMBO_VISA_HOME_COUNTRIES` (for example `US,CA`).
 3. Make the data folder writable for the container user and start it:
    ```sh
-   mkdir data && chown 999 data
+   mkdir data && sudo chown 999 data
    docker compose -f compose.example.yaml up -d
    docker compose -f compose.example.yaml exec lombo-visa lombo-visa geoip update
    docker compose -f compose.example.yaml exec lombo-visa lombo-visa doctor
@@ -123,6 +123,8 @@ For each sign-in it works out the client's country (same database, same `LAN_SUB
 3. Send the sign-in paths to the gateway and everything else to Jellyfin: [examples/Caddyfile](examples/Caddyfile) or [examples/nginx.conf](examples/nginx.conf).
 4. Jellyfin must trust the gateway like it trusts your proxy (Known proxies), so it still records real addresses.
 5. Run `lombo-visa doctor`, then watch the log in the default mode `log` (decides and records, always forwards). Only then set `LOMBO_VISA_DRY_RUN=false` and `LOMBO_VISA_GATEWAY_MODE=enforce`.
+
+The gateway knows Jellyfin's sign-in paths at the root only: a Jellyfin served under a base URL (such as `/jellyfin`) is not supported and its sign-ins would get a 404.
 
 Limits: 64 KiB request bodies, 64 headers, short timeouts, 64 connections at once, no redirects followed. Bodies, passwords, tokens and addresses are never logged.
 

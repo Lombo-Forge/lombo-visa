@@ -22,7 +22,7 @@ the state file is writable. `[FAIL]` needs fixing; `[WARN]` is something to read
 | `Jellyfin reachable: ...` fails | The URL is wrong, or the container cannot reach Jellyfin (different Docker network). |
 | `[WARN] country database ... missing or unusable` | Run `lombo-visa geoip update`. Until then every address is unknown and allowed. |
 | `[FAIL] geoip: ... The old file, if any, was kept.` | The download failed or did not look like the database; the message says why. Nothing was replaced. |
-| `[FAIL] state file ... Mount a writable folder at /data` | `chown 999 data` on the host folder, or set `LOMBO_VISA_STATE_FILE`. |
+| `[FAIL] state file ... Mount a writable folder at /data` | `sudo chown 999 data` on the host folder, or set `LOMBO_VISA_STATE_FILE`. |
 | `[WARN] ... is damaged ... Moved it to ...bad-...` | The state file could not be parsed. It was kept next to the new one; travel windows in it are gone, so add them again. Look at the old file to see what was lost. |
 | `[FAIL] cannot read ... state` | The file exists but cannot be read (permissions, disk). The round was skipped and nothing was changed. |
 | `[FAIL] LOMBO_VISA_X is not a setting. Did you mean ...` | A misspelled setting name; fix the name. |

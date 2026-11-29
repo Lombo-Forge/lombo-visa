@@ -22,7 +22,7 @@
 ## Steps
 
 1. Copy `.env.example` to `.env`. Set the Jellyfin URL and key and `LOMBO_VISA_HOME_COUNTRIES`.
-2. `mkdir data && chown 999 data`, then `docker compose -f compose.example.yaml up -d`.
+2. `mkdir data && sudo chown 999 data`, then `docker compose -f compose.example.yaml up -d`.
 3. `... exec lombo-visa lombo-visa geoip update`, then `... exec lombo-visa lombo-visa doctor`. Fix every `[FAIL]` and read every `[WARN]`.
 4. Let it run in dry-run mode for a week or two. `docker compose ... logs lombo-visa` shows one line per new sign-in with its verdict.
    Anything you did not expect (a friend on a VPN, a phone that resolves to the wrong country) is cheaper to find now.
