@@ -23,12 +23,14 @@ Watches a Jellyfin server for new sign-ins and, if one comes from a country you 
 | If it stops | Jellyfin carries on as before. | Sign-ins sent through it fail until it is back (everything else is untouched). |
 | Needs the API key | Yes | Only to look up who a typed name is (and it falls back to the name without it) |
 
-Both use the same country database, home countries, travel windows and settings, and both fail open. The gateway
+Both use the same country database, home countries, travel windows and settings, and both fail open: when either cannot decide, it lets the sign-in through. A gateway that
+has stopped is different: sign-ins sent to it fail unless your proxy falls back to Jellyfin, as the Caddy example does.
+The gateway
 refuses nothing until you set **both** `LOMBO_VISA_DRY_RUN=false` and `LOMBO_VISA_GATEWAY_MODE=enforce`; with dry run on it
 only logs what it would have refused. **Keep your reverse proxy's rate limits and Jellyfin's own lockout switched on in either
 mode:** neither stops password guessing. Security notes for the gateway and the audit log: [docs/security.md](docs/security.md).
 
-> **Status: early.** The gateway runs on one live server (Jellyfin 12.4 behind Caddy) and has been tried from another country. It has not been tried with nginx or confirmed with phone or TV apps, and there has been **no independent security review**. [docs/security-review.md](docs/security-review.md) is the author's own threat model and a checklist to tick before trusting it. Until then keep it in dry-run mode.
+> **Status: early.** The gateway runs on one live server (Jellyfin 12.4 behind Caddy) and has been tried from another country. It has not been tried with nginx or confirmed with phone or TV apps, and there has been **no independent security review**. [docs/security-review.md](docs/security-review.md) is the author's own threat model and a checklist to tick before trusting it. Keep it in dry-run mode until you have read that review and the decisions look right.
 
 ```text
 $ lombo-visa plan
