@@ -48,6 +48,7 @@ bob on Living room TV (Jellyfin Android TV) from US: allow-home
 - [Gateway mode](#gateway-mode)
 - [Self-service travel](#self-service-travel)
 - [Audit log](#audit-log)
+- [What stays the same in 1.x](#what-stays-the-same-in-1x)
 - [What is not verified](#what-is-not-verified)
 - [Travel windows](#travel-windows)
 - [FAQ](#faq)
@@ -144,6 +145,12 @@ Whoever holds the token can open a window for any non-administrator, so treat it
 ## Audit log
 
 Set `LOMBO_VISA_AUDIT_FILE=/data/audit.jsonl` and every decision of both modes adds one line: time, mode (`session` or `gateway`; `api` for self-service windows), decision, country, user and a keyed hash of the address (the address itself is never stored; the key is made beside the file, mode 0600). The file moves to `audit.jsonl.1` at 5 MiB. Read it with `lombo-visa audit --last 20 --user alice` when someone asks "why was I blocked?". Gateway decisions are `allow-home`, `allow-window`, `exempt`, `unknown`, `deny` (refused) and `would-deny` (only logged); session mode uses its own verdict names.
+
+## What stays the same in 1.x
+
+The command names and their options, the `LOMBO_VISA_*` setting names and what they mean, and the travel API in [docs/contracts.md](docs/contracts.md) will not change in
+1.x. New commands, settings and fields can be added, and a new setting has a default that keeps the old behaviour.
+Something that has to go is named in the release notes of the release before it is removed.
 
 ## What is not verified
 
