@@ -158,7 +158,7 @@ The gateway has run on one live server; much of the rest was tested only against
 
 - Session mode refusing or signing out a real sign-in from abroad, and any Jellyfin version other than 12.4.
 - Gateway mode behind nginx, and the example files as shipped. Quick Connect and `/Sessions/Logout` have run only against a throwaway Jellyfin ([test/real-jellyfin](test/real-jellyfin/)).
-- The self-service travel API has been called only by the tests (a real socket on this machine, a fake Jellyfin). No real page service, such as the Shelf plugin, has called it, and Jellyfin's real answer for the user list is assumed from its API.
+- The self-service travel API has run on one live server (2026-12-02): a person opened their own trip from that server's account page, and an admin revoke ended it. It has not been called by the Shelf plugin, and a sign-in from abroad under a self-service window (including from a TV or phone app) has not been tried.
 - Which sign-in paths every Jellyfin client and version uses is not confirmed; the three above are the ones the author knows.
 - No independent security review and no load test. See [docs/security.md](docs/security.md) and [docs/security-review.md](docs/security-review.md).
 
