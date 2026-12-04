@@ -148,7 +148,7 @@ Set `LOMBO_VISA_AUDIT_FILE=/data/audit.jsonl` and every decision of both modes a
 
 ## What stays the same in 1.x
 
-The command names and their options, the `LOMBO_VISA_*` setting names and what they mean, and the travel API in [docs/contracts.md](docs/contracts.md) will not change in
+The command names and their options, the `LOMBO_VISA_*` setting names and what they mean, the travel API in [docs/contracts.md](docs/contracts.md), the admin API in [docs/integrate.md](docs/integrate.md) (`/v1/admin/windows` and its `last7` counts) and the default ports (gateway 8099, API 8097) will not change in
 1.x. New commands, settings and fields can be added, and a new setting has a default that keeps the old behaviour.
 Something that has to go is named in the release notes of the release before it is removed.
 
