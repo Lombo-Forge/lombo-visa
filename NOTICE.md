@@ -15,3 +15,4 @@ works with.
 - The MMDB file format is documented by MaxMind (https://maxmind.github.io/MaxMind-DB/). `src/lombo_visa/mmdb.py` is an
   independent reader written from that description; no MaxMind code is used.
 - Cinzel (type for banners): SIL Open Font License 1.1.
+- Talks to Jellyfin over its HTTP API, as documented by that project. No Jellyfin code is included.
