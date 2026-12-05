@@ -206,4 +206,4 @@ The quick start above is the whole app; nothing here is needed to use it. When y
 
 ## Contributing and licence
 
-Contribution, security and conduct rules come from the [Lombo-Forge organisation](https://github.com/Lombo-Forge/.github). Licensed under [GPL-3.0](LICENSE). Not affiliated with or endorsed by the Jellyfin project.
+Contribution, security and conduct rules come from the [Lombo-Forge organization](https://github.com/Lombo-Forge/.github). Licensed under [GPL-3.0](LICENSE). Not affiliated with or endorsed by the Jellyfin project.
