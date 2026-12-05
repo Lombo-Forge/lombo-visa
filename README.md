@@ -30,7 +30,7 @@ refuses nothing until you set **both** `LOMBO_VISA_DRY_RUN=false` and `LOMBO_VIS
 only logs what it would have refused. **Keep your reverse proxy's rate limits and Jellyfin's own lockout switched on in either
 mode:** neither stops password guessing. Security notes for the gateway and the audit log: [docs/security.md](docs/security.md).
 
-> **Status: early.** The gateway runs on one live server (Jellyfin 12.4 behind Caddy) and has been tried from another country. It has not been tried with nginx or confirmed with phone or TV apps, and there has been **no independent security review**. [docs/security-review.md](docs/security-review.md) is the author's own threat model and a checklist to tick before trusting it. Keep it in dry-run mode until you have read that review and the decisions look right.
+> **Security:** the gateway guards the author's server (Jellyfin 12.4 behind Caddy) and has been tried from another country. It has not been tried with nginx, and there has been **no independent security review**: [docs/security-review.md](docs/security-review.md) is the author's own threat model and a checklist to tick before you trust it. Keep it in dry-run mode until the decisions in `plan` look right.
 
 ```text
 $ lombo-visa plan
