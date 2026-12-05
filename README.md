@@ -53,6 +53,7 @@ bob on Living room TV (Jellyfin Android TV) from US: allow-home
 - [Travel windows](#travel-windows)
 - [FAQ](#faq)
 - [Credits](#credits)
+- [Go further](#go-further)
 - [Contributing and licence](#contributing-and-licence)
 
 ## What it does and does not do
@@ -189,6 +190,17 @@ Windows are per Jellyfin account (a renamed account keeps its window), start now
 ## Credits
 
 IP geolocation by [DB-IP.com](https://db-ip.com) (the free "IP to Country Lite" database, licence CC BY 4.0). More in [NOTICE.md](NOTICE.md).
+
+## Go further
+
+The quick start above is the whole app; nothing here is needed to use it. When you want more:
+
+- **Tune it:** every setting is in [Settings](#settings) and [.env.example](.env.example).
+- **Build it into your own dashboard:** [docs/integrate.md](docs/integrate.md): an admin page for trips, an "I'm travelling" button and the sign-in gateway.
+- **Change what it does:** open this repository in a coding agent and ask for the change; its `adapt` skill
+  (`.claude/skills/adapt/`) keeps the safety checks in place. How the code is laid out: [docs/architecture.md](docs/architecture.md).
+- **Wire it into a whole server**, next to the other Lombo-Forge apps, the way the author's is:
+  [the map](https://github.com/Lombo-Forge/lombo/blob/main/docs/integrate.md).
 
 ## Contributing and licence
 
