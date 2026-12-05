@@ -1,15 +1,15 @@
 # Security notes: the gateway, the travel API and the audit log
 
 Short notes on the parts that listen on a port or write a file. The wider threat model of the session mode is in
-[security-review.md](security-review.md). **The gateway has run on one live server; much of the rest has run only in tests or a throwaway Jellyfin, and none of it has had an
-independent review.** The statements below are about what the code does; [What is not verified](#what-is-not-verified) says what is unconfirmed.
+[security-review.md](security-review.md). **The gateway runs on the author's server; none of it has had an independent review.** The statements below are about
+what the code does; [Known limits](#known-limits) says what is unconfirmed.
 
 ## Contents
 
 - [Gateway](#gateway)
 - [Self-service travel API](#self-service-travel-api)
 - [Audit log](#audit-log)
-- [What is not verified](#what-is-not-verified)
+- [Known limits](#known-limits)
 
 ## Gateway
 
@@ -127,13 +127,12 @@ times, `"self": true`), like `travel add`; the audit log, if on, gets the user's
 - **Fails quietly:** a log that cannot be written (unwritable folder, damaged key) prints one warning and never changes a decision.
 - `lombo-visa audit` reads it; `doctor` checks the folder is writable and the key looks right, and makes no key itself.
 
-## What is not verified
+## Known limits
 
 - Whether the three sign-in paths are all of them for every client and version. Quick Connect and `/Sessions/Logout` have run
   only against a throwaway Jellyfin.
 - nginx, and the example files as shipped.
-- The travel API has been called only by the tests (real socket, fake Jellyfin). No real page service (such as the Shelf plugin) has
-  called it, and what a real Jellyfin returns for `GET /Users` is assumed from its API.
+- The travel API runs on the author's server, called by its account page. The Shelf plugin has not called it.
 - No load test and no independent review.
 
 ## Admin routes, password check and ask page
