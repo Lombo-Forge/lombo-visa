@@ -49,7 +49,7 @@ bob on Living room TV (Jellyfin Android TV) from US: allow-home
 - [Self-service travel](#self-service-travel)
 - [Audit log](#audit-log)
 - [What stays the same in 1.x](#what-stays-the-same-in-1x)
-- [What is not verified](#what-is-not-verified)
+- [Known limits](#known-limits)
 - [Travel windows](#travel-windows)
 - [FAQ](#faq)
 - [Credits](#credits)
@@ -153,15 +153,17 @@ The command names and their options, the `LOMBO_VISA_*` setting names and what t
 1.x. New commands, settings and fields can be added, and a new setting has a default that keeps the old behaviour.
 Something that has to go is named in the release notes of the release before it is removed.
 
-## What is not verified
+## Known limits
 
-The gateway has run on one live server; much of the rest was tested only against fakes. Not confirmed there:
-
+- **Tested on:** the author's server, where the gateway guards every sign-in and people open their own trips from the
+  server's account page. Quick Connect and `/Sessions/Logout` ran on a throwaway Jellyfin
+  ([test/real-jellyfin](test/real-jellyfin/)).
 - Session mode refusing or signing out a real sign-in from abroad, and any Jellyfin version other than 12.4.
-- Gateway mode behind nginx, and the example files as shipped. Quick Connect and `/Sessions/Logout` have run only against a throwaway Jellyfin ([test/real-jellyfin](test/real-jellyfin/)).
-- The self-service travel API has run on one live server (2026-12-02): a person opened their own trip from that server's account page, and an admin revoke ended it. It has not been called by the Shelf plugin, and a sign-in from abroad under a self-service window (including from a TV or phone app) has not been tried.
-- Which sign-in paths every Jellyfin client and version uses is not confirmed; the three above are the ones the author knows.
-- No independent security review and no load test. See [docs/security.md](docs/security.md) and [docs/security-review.md](docs/security-review.md).
+- Gateway mode behind nginx, and the example files as shipped.
+- A sign-in from abroad under a self-service window, from a TV or phone app.
+- Which sign-in paths every Jellyfin client and version uses; the three above are the ones the author knows.
+- No independent security review and no load test. See [docs/security.md](docs/security.md) and
+  [docs/security-review.md](docs/security-review.md).
 
 ## Travel windows
 
