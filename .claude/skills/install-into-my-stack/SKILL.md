@@ -26,3 +26,9 @@ Then:
 - Show them `lombo-visa travel add NAME DAYS [--country CC]` and `lombo-visa geoip update` for a monthly cron job.
 
 Never put the real key, address or webhook into a file that is committed or into an issue.
+
+## More than the basic install
+
+If they want sign-ins refused before they happen, an admin page for trips or an "I'm travelling" button: follow `docs/integrate.md`. Fit it to their project (their web framework, their compose file), add a test on their side, and
+end with that page's checks. Every connection between the apps and a dashboard is mapped in
+https://github.com/Lombo-Forge/lombo/blob/main/docs/integrate.md.
