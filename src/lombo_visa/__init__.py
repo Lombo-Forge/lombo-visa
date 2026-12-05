@@ -1,3 +1,3 @@
 """LomboVisa: a Lombo-Forge app for Jellyfin."""
 
-__version__ = "1.0.2"
+__version__ = "1.0.3"
