@@ -13,6 +13,8 @@
 
 Watches a Jellyfin server for new sign-ins and, if one comes from a country you did not list, tells you and (when you turn that on) signs that device out again. People who are travelling get a "travel window" first. If anything is unclear, it lets the sign-in through.
 
+![LomboVisa plan output: one sign-in allowed from a home country, one allowed by a travel window, one from another country that would be ended](docs/screenshot.png)
+
 ## Two modes: pick one, or use both
 
 | | **Session mode** (`lombo-visa run --loop`, the default) | **Gateway mode** (`lombo-visa gateway`, optional) |
